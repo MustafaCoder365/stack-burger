@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>STACK BURGER — Build it your way</title>
+<!--FONTS--><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;700&display=swap" rel="stylesheet"><!--/FONTS-->
+<style>
+:root{--bg:#120B07;--card:#1E140E;--line:#3A2A1E;--ink:#FFF4E8;--soft:#C9B4A0;--acc:#FF8A1F;--e:cubic-bezier(.7,0,.2,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow:hidden}
+button{font:inherit;cursor:pointer;color:inherit}
+.glow{position:fixed;inset:0;background:radial-gradient(circle at 50% 62%,rgba(255,138,31,.30),transparent 42%),radial-gradient(ellipse at 50% 120%,rgba(255,90,0,.25),transparent 55%);pointer-events:none}
+.ghost{position:fixed;left:50%;top:47%;transform:translate(-50%,-50%);font:400 clamp(140px,17vw,280px)/.86 Anton;text-align:center;color:transparent;-webkit-text-stroke:2px rgba(255,138,31,.16);white-space:nowrap;pointer-events:none}
+header{position:fixed;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:22px 44px;z-index:10}
+.logo{font:400 30px Anton;letter-spacing:.05em;display:flex;align-items:center;gap:10px}
+.logo i{width:34px;height:34px;border-radius:9px;background:var(--acc);color:#120B07;display:grid;place-items:center;font-style:normal;font-size:18px}
+nav{display:flex;gap:30px;font-weight:600;font-size:14px;color:var(--soft)}
+.pill{background:var(--acc);color:#120B07;border:0;border-radius:99px;padding:10px 20px;font-weight:700;font-size:14px}
+/* left */
+.left{position:fixed;left:44px;top:50%;transform:translateY(-48%);width:330px;z-index:5}
+.left small{display:inline-block;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--acc);margin-bottom:12px;font-weight:700}
+.left h1{font:400 64px/.95 Anton;letter-spacing:.01em;margin-bottom:22px}
+.ings{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ing{display:flex;align-items:center;gap:10px;background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:8px 10px;text-align:left;transition:.25s}
+.ing img{width:46px;height:34px;object-fit:contain}
+.ing b{display:block;font-size:13px}
+.ing span{font-size:11.5px;color:var(--soft)}
+.ing:hover{border-color:var(--acc)}
+.ing.hit{transform:scale(.94);border-color:var(--acc);background:#2A1A10}
+/* stage */
+.stage{position:fixed;left:50%;bottom:9vh;width:min(34vw,430px);height:86vh;transform:translateX(-50%);z-index:4}
+.layer{position:absolute;left:50%;transform-origin:50% 80%;transition:transform .55s cubic-bezier(.3,1.5,.6,1),opacity .3s;will-change:transform}
+.layer img{width:100%;display:block;object-fit:fill;filter:drop-shadow(0 14px 18px rgba(0,0,0,.45))}
+.layer.drop{transition:none}
+.layer.fly{transition:transform .7s cubic-bezier(.5,0,.75,0),opacity .6s .1s;opacity:0}
+.bump{animation:bump .35s ease-out}
+@keyframes bump{30%{transform:translateX(-50%) translateY(7px) scaleY(.985)}}
+.shadow{position:absolute;left:50%;bottom:-2%;width:92%;height:46px;transform:translateX(-50%);background:radial-gradient(ellipse,rgba(0,0,0,.6),transparent 68%)}
+/* right */
+.right{position:fixed;right:44px;top:50%;transform:translateY(-48%);width:300px;z-index:5;background:var(--card);border:1.5px solid var(--line);border-radius:24px;padding:22px}
+.right h3{font:400 26px Anton;letter-spacing:.03em;margin-bottom:12px}
+.list{display:grid;gap:8px;min-height:180px;align-content:start;margin-bottom:14px}
+.row{display:flex;justify-content:space-between;font-size:14px;color:var(--soft);animation:rin .35s var(--e)}
+.row b{color:var(--ink);font-weight:600}
+@keyframes rin{from{opacity:0;transform:translateX(10px)}}
+.total{display:flex;justify-content:space-between;align-items:baseline;border-top:1.5px dashed var(--line);padding-top:14px;margin-bottom:16px}
+.total span{color:var(--soft);font-size:13px;letter-spacing:.14em;text-transform:uppercase}
+.total b{font:400 38px Anton;color:var(--acc)}
+.order{width:100%;border:0;border-radius:99px;padding:15px;background:#25D366;color:#06210F;font-weight:700;font-size:15px}
+.reset{width:100%;margin-top:10px;border:1.5px solid var(--line);background:transparent;border-radius:99px;padding:11px;font-weight:600;font-size:13px;color:var(--soft)}
+.toast{position:fixed;top:86px;left:50%;transform:translate(-50%,-16px);background:#fff;color:#222;padding:12px 20px;border-radius:14px;font-weight:600;font-size:14px;opacity:0;transition:.4s;z-index:30;pointer-events:none}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media (max-width:900px){
+  nav,.ghost{display:none}
+  .left{left:16px;right:16px;top:auto;bottom:16px;transform:none;width:auto}
+  .left small,.left h1{display:none}
+  .ings{grid-template-columns:repeat(4,1fr);gap:6px}.ing{flex-direction:column;padding:6px;gap:2px}.ing span{display:none}.ing b{font-size:10.5px}
+  .right{display:none}
+  .stage{width:72vw;height:60vh;bottom:auto;top:16vh}
+}
+</style>
+</head>
+<body>
+<div class="glow"></div>
+<div class="ghost">BUILD<br>YOUR OWN</div>
+<header><div class="logo"><i>S</i>STACK BURGER</div><nav><span>Menu</span><span>Build</span><span>Locations</span></nav><button class="pill" id="cartBtn">Order · <span id="cnt">0</span></button></header>
+
+<section class="left">
+  <small>Baghdad · Fresh grilled</small>
+  <h1>BUILD IT<br>YOUR WAY.</h1>
+  <div class="ings" id="ings"></div>
+</section>
+
+<div class="stage" id="stage"><div class="shadow"></div></div>
+
+<aside class="right">
+  <h3>YOUR BURGER</h3>
+  <div class="list" id="list"></div>
+  <div class="total"><span>Total</span><b id="total">0</b></div>
+  <button class="order" id="order">Order on WhatsApp</button>
+  <button class="reset" id="reset">Start over</button>
+</aside>
+<div class="toast" id="toast"></div>
+
+<script>
+const I={
+ bunbot:{n:'Bottom bun',p:1000,w:1,sq:1,sink:0,add:.30},
+ patty:{n:'Beef patty',p:4000,w:.97,sq:.62,sink:.50,add:.14},
+ cheese:{n:'Cheddar',p:750,w:1.03,sq:.5,sink:.62,add:.035},
+ lettuce:{n:'Lettuce',p:250,w:1.1,sq:.42,sink:.58,add:.06},
+ tomato:{n:'Tomato',p:250,w:.95,sq:.36,sink:.5,add:.065},
+ pickle:{n:'Pickles',p:250,w:.9,sq:.4,sink:.52,add:.062},
+ onion:{n:'Red onion',p:250,w:.92,sq:.42,sink:.52,add:.062},
+ egg:{n:'Fried egg',p:750,w:1.02,sq:.46,sink:.52,add:.07},
+ buntop:{n:'Top bun',p:0,w:1.01,sq:1,sink:.22,add:0}
+};
+const PICK=['patty','cheese','lettuce','tomato','pickle','onion','egg','buntop'];
+const $=s=>document.getElementById(s);const st=$('stage');
+let layers=[],sTop=0;
+const fmt=n=>n.toLocaleString('en-US');
+function W(){return st.clientWidth}
+function place(el,k,y){const it=I[k],w=W()*it.w;el.style.width=w+'px';el.style.marginLeft=(-w/2)+'px';el.style.bottom=y+'px'}
+function add(k,instant){
+  const it=I[k];if(layers.length&&layers[layers.length-1].k==='buntop')return toast('Your burger is closed — start over to build another');
+  const el=document.createElement('div');el.className='layer';el.innerHTML=`<img src="img/${k}.png" alt="${it.n}">`;
+  const img=el.firstChild;st.appendChild(el);
+  const first=!layers.length;const set=()=>{const w=W()*it.w,h=w*img.naturalHeight/img.naturalWidth*it.sq;img.style.height=h+'px';const y=first?0:sTop-it.sink*h;place(el,k,y);sTop=first?it.add*W():sTop+it.add*W();
+    if(instant)return;el.classList.add('drop');el.style.transform=`translateY(-${innerHeight}px) rotate(${(Math.random()-.5)*40}deg)`;void el.offsetWidth;el.classList.remove('drop');el.style.transform='none';
+    setTimeout(()=>{st.classList.remove('bump');void st.offsetWidth;st.classList.add('bump')},380)};
+  el.style.zIndex=10+layers.length;layers.push({k,el});
+  img.complete&&img.naturalWidth?set():img.onload=set;
+  const r=document.createElement('div');r.className='row';r.innerHTML=`<b>${it.n}</b><span>${it.p?fmt(it.p)+' IQD':'—'}</span>`;$('list').appendChild(r);
+  const t=layers.reduce((s,l)=>s+I[l.k].p,0);$('total').textContent=fmt(t);
+  const b=document.querySelector(`.ing[data-k="${k}"]`);if(b){b.classList.add('hit');setTimeout(()=>b.classList.remove('hit'),250)}
+}
+function reset(fly){
+  const old=layers;layers=[];sTop=0;$('list').innerHTML='';$('total').textContent='0';
+  old.forEach((l,i)=>{if(fly){l.el.classList.add('fly');l.el.style.transform=`translate(${(Math.random()-.5)*500}px,-${innerHeight+200}px) rotate(${(Math.random()-.5)*160}deg)`;setTimeout(()=>l.el.remove(),800)}else l.el.remove()});
+  setTimeout(()=>add('bunbot',true),fly?0:0);
+}
+PICK.forEach(k=>{const it=I[k];const b=document.createElement('button');b.className='ing';b.dataset.k=k;b.innerHTML=`<img src="img/${k}.png" alt=""><div><b>${it.n}</b><span>${it.p?'+'+fmt(it.p):'Finish'}</span></div>`;b.onclick=()=>add(k);$('ings').appendChild(b)});
+$('reset').onclick=()=>reset(true);
+function toast(t){const e=$('toast');e.textContent=t;e.classList.add('show');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('show'),1700)}
+$('order').onclick=$('cartBtn').onclick=()=>{if(layers.length<2)return toast('Add something to your burger first');toast('Order sent on WhatsApp ✓')};
+reset(false);
+window.demo=async(gap=520)=>{for(const k of PICK){add(k);await new Promise(r=>setTimeout(r,gap))}};
+addEventListener('resize',()=>{const ks=layers.map(l=>l.k);layers.forEach(l=>l.el.remove());layers=[];sTop=0;$('list').innerHTML='';ks.forEach(k=>add(k,true))});
+</script>
+</body>
+</html>
