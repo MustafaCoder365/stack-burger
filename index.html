@@ -104,7 +104,7 @@ function W(){return st.clientWidth}
 function place(el,k,y){const it=I[k],w=W()*it.w;el.style.width=w+'px';el.style.marginLeft=(-w/2)+'px';el.style.bottom=y+'px'}
 function add(k,instant){
   const it=I[k];if(layers.length&&layers[layers.length-1].k==='buntop')return toast('Your burger is closed — start over to build another');
-  const el=document.createElement('div');el.className='layer';el.innerHTML=`<img src="img/${k}.png" alt="${it.n}">`;
+  const el=document.createElement('div');el.className='layer';el.innerHTML=`<img src="img/${k}.webp" alt="${it.n}">`;
   const img=el.firstChild;st.appendChild(el);
   const first=!layers.length;const set=()=>{const w=W()*it.w,h=w*img.naturalHeight/img.naturalWidth*it.sq;img.style.height=h+'px';const y=first?0:sTop-it.sink*h;place(el,k,y);sTop=first?it.add*W():sTop+it.add*W();
     if(instant)return;el.classList.add('drop');el.style.transform=`translateY(-${innerHeight}px) rotate(${(Math.random()-.5)*40}deg)`;void el.offsetWidth;el.classList.remove('drop');el.style.transform='none';
@@ -120,7 +120,7 @@ function reset(fly){
   old.forEach((l,i)=>{if(fly){l.el.classList.add('fly');l.el.style.transform=`translate(${(Math.random()-.5)*500}px,-${innerHeight+200}px) rotate(${(Math.random()-.5)*160}deg)`;setTimeout(()=>l.el.remove(),800)}else l.el.remove()});
   setTimeout(()=>add('bunbot',true),fly?0:0);
 }
-PICK.forEach(k=>{const it=I[k];const b=document.createElement('button');b.className='ing';b.dataset.k=k;b.innerHTML=`<img src="img/${k}.png" alt=""><div><b>${it.n}</b><span>${it.p?'+'+fmt(it.p):'Finish'}</span></div>`;b.onclick=()=>add(k);$('ings').appendChild(b)});
+PICK.forEach(k=>{const it=I[k];const b=document.createElement('button');b.className='ing';b.dataset.k=k;b.innerHTML=`<img src="img/${k}.webp" alt=""><div><b>${it.n}</b><span>${it.p?'+'+fmt(it.p):'Finish'}</span></div>`;b.onclick=()=>add(k);$('ings').appendChild(b)});
 $('reset').onclick=()=>reset(true);
 function toast(t){const e=$('toast');e.textContent=t;e.classList.add('show');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('show'),1700)}
 $('order').onclick=$('cartBtn').onclick=()=>{if(layers.length<2)return toast('Add something to your burger first');toast('Order sent on WhatsApp ✓')};
